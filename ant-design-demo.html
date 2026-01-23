@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ant Design Demo</title>
+    
+    <!-- Ant Design CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/antd@5.13.2/dist/reset.css">
+    
+    <!-- React & ReactDOM -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    
+    <!-- Babel for JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <!-- Ant Design -->
+    <script src="https://cdn.jsdelivr.net/npm/antd@5.13.2/dist/antd.min.js"></script>
+    
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            padding: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .demo-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .demo-section {
+            margin-bottom: 40px;
+        }
+        
+        .demo-section h2 {
+            margin-bottom: 20px;
+            color: #1890ff;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 10px;
+        }
+        
+        .component-showcase {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    
+    <script type="text/babel">
+        const { Button, Card, Alert, Input, Space, Badge, Tag, Progress, Divider, Statistic, Row, Col, Timeline, Switch, Radio } = antd;
+        const { useState } = React;
+        
+        function AntDesignDemo() {
+            const [loading, setLoading] = useState(false);
+            
+            return (
+                <div className="demo-container">
+                    <h1 style={{ textAlign: 'center', marginBottom: '40px', fontSize: '2.5em' }}>
+                        🎨 Ant Design Component Showcase
+                    </h1>
+                    
+                    {/* Buttons */}
+                    <div className="demo-section">
+                        <h2>Buttons</h2>
+                        <Space wrap>
+                            <Button type="primary">Primary Button</Button>
+                            <Button>Default Button</Button>
+                            <Button type="dashed">Dashed Button</Button>
+                            <Button type="text">Text Button</Button>
+                            <Button type="link">Link Button</Button>
+                            <Button type="primary" danger>Danger Button</Button>
+                            <Button type="primary" loading={loading} onClick={() => setLoading(!loading)}>
+                                {loading ? 'Loading...' : 'Click to Load'}
+                            </Button>
+                        </Space>
+                    </div>
+                    
+                    {/* Alerts */}
+                    <div className="demo-section">
+                        <h2>Alerts</h2>
+                        <Space direction="vertical" style={{ width: '100%' }}>
+                            <Alert message="Success Alert" type="success" showIcon />
+                            <Alert message="Info Alert" type="info" showIcon />
+                            <Alert message="Warning Alert" type="warning" showIcon closable />
+                            <Alert message="Error Alert" type="error" showIcon />
+                        </Space>
+                    </div>
+                    
+                    {/* Cards & Statistics */}
+                    <div className="demo-section">
+                        <h2>Cards & Statistics</h2>
+                        <Row gutter={16}>
+                            <Col span={8}>
+                                <Card>
+                                    <Statistic
+                                        title="Active Users"
+                                        value={11280}
+                                        prefix="👥"
+                                        valueStyle={{ color: '#3f8600' }}
+                                    />
+                                </Card>
+                            </Col>
+                            <Col span={8}>
+                                <Card>
+                                    <Statistic
+                                        title="Revenue"
+                                        value={93}
+                                        precision={2}
+                                        prefix="💰"
+                                        suffix="%"
+                                        valueStyle={{ color: '#1890ff' }}
+                                    />
+                                </Card>
+                            </Col>
+                            <Col span={8}>
+                                <Card>
+                                    <Statistic
+                                        title="Downloads"
+                                        value={523423}
+                                        prefix="⬇️"
+                                        valueStyle={{ color: '#cf1322' }}
+                                    />
+                                </Card>
+                            </Col>
+                        </Row>
+                    </div>
+                    
+                    {/* Badges & Tags */}
+                    <div className="demo-section">
+                        <h2>Badges & Tags</h2>
+                        <Space wrap>
+                            <Badge count={5}>
+                                <Button>Notifications</Button>
+                            </Badge>
+                            <Badge count={99} overflowCount={10}>
+                                <Button>Messages</Button>
+                            </Badge>
+                            <Badge dot>
+                                <Button>Updates</Button>
+                            </Badge>
+                        </Space>
+                        
+                        <Divider />
+                        
+                        <Space wrap>
+                            <Tag color="magenta">magenta</Tag>
+                            <Tag color="red">red</Tag>
+                            <Tag color="volcano">volcano</Tag>
+                            <Tag color="orange">orange</Tag>
+                            <Tag color="gold">gold</Tag>
+                            <Tag color="lime">lime</Tag>
+                            <Tag color="green">green</Tag>
+                            <Tag color="cyan">cyan</Tag>
+                            <Tag color="blue">blue</Tag>
+                            <Tag color="geekblue">geekblue</Tag>
+                            <Tag color="purple">purple</Tag>
+                        </Space>
+                    </div>
+                    
+                    {/* Progress */}
+                    <div className="demo-section">
+                        <h2>Progress Bars</h2>
+                        <Space direction="vertical" style={{ width: '100%' }}>
+                            <Progress percent={30} />
+                            <Progress percent={50} status="active" />
+                            <Progress percent={70} status="exception" />
+                            <Progress percent={100} />
+                            <Progress type="circle" percent={75} />
+                        </Space>
+                    </div>
+                    
+                    {/* Input */}
+                    <div className="demo-section">
+                        <h2>Input Fields</h2>
+                        <Space direction="vertical" style={{ width: '100%' }}>
+                            <Input placeholder="Basic input" />
+                            <Input placeholder="Input with prefix" prefix="🔍" />
+                            <Input.Password placeholder="Password input" />
+                            <Input.TextArea rows={4} placeholder="Text area" />
+                        </Space>
+                    </div>
+                    
+                    {/* Timeline */}
+                    <div className="demo-section">
+                        <h2>Timeline</h2>
+                        <Timeline
+                            items={[
+                                { children: 'Create a services site 2015-09-01', color: 'green' },
+                                { children: 'Solve initial network problems 2015-09-01', color: 'green' },
+                                { children: 'Technical testing 2015-09-01', color: 'red' },
+                                { children: 'Network problems being solved 2015-09-01' },
+                            ]}
+                        />
+                    </div>
+                    
+                    <div style={{ textAlign: 'center', marginTop: '40px', color: '#999' }}>
+                        <p>This is a demo of Ant Design components. Visit <a href="https://ant.design/components/overview" target="_blank">ant.design</a> for full documentation.</p>
+                    </div>
+                </div>
+            );
+        }
+        
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<AntDesignDemo />);
+    </script>
+</body>
+</html>
